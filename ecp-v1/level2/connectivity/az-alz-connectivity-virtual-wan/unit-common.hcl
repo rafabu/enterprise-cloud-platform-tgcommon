@@ -607,7 +607,7 @@ inputs = {
           remote_virtual_network_id = dependency.l0-az-lp-backend.outputs.virtual_networks["l0-launchpad-main"].id
           # module will take care of activating "internet_security" (default internet route) if
           #    Azure Firewall with Routing Intent is configured
-          # internet_security_enabled = true
+          internet_security_enabled = false
           # only connect at main location
           connect_to_main_location = true
         }
@@ -615,7 +615,7 @@ inputs = {
           remote_virtual_network_id = dependency.l2-con-az-con-mgmt.outputs.virtual_networks["main_l2-connectivity-management-vnet"].id
           # module will take care of activating "internet_security" (default internet route) if
           #    Azure Firewall with Routing Intent is configured
-          # internet_security_enabled = true
+          internet_security_enabled = false
           # only connect at main location
           connect_to_main_location = true
         }
@@ -623,7 +623,7 @@ inputs = {
           remote_virtual_network_id = dependency.l2-con-az-con-bastion.outputs.virtual_networks["main"].id
           # module will take care of activating "internet_security" (default internet route) if
           #    Azure Firewall with Routing Intent is configured
-          # internet_security_enabled = true
+          internet_security_enabled = false
           # only connect at main location
           connect_to_main_location = true
         }
