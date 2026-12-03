@@ -47,6 +47,6 @@ locals {
   # tf_module_avm-res-network-virtualnetwork_version               = "0.23.0"
   # tf_module_avm-res-network-publicipaddress_version                = "0.2.1"
   tf_module_avm-res-storage-storageaccount_version = "0.11.0"
-  tf_module_avm-utl-regions_version                = "0.13.2"
+  tf_module_avm-utl-regions_version                = "0.15.0"
   tf_module_avm-utl-roledefinitions_version        = "0.4.0"
 }
