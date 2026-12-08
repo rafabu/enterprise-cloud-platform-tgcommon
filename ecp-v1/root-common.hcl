@@ -71,6 +71,9 @@ locals {
   root_common_azure_tags = {
     # "hidden-ecpTgUnitRootCommon" = format("%s/root-common.hcl", replace(get_parent_terragrunt_dir(), "\\", "/"))
     createdBy = "ecp-terraform"
+    # tag helps to identify resources deployed by ECP (e.g. for reporting or cleanups)
+    #    hidden as to not clutter up UI (and make it less likely to be accidentally modified by users)
+    hidden-deployed_by_ecp = "true"
   }
 }
 
