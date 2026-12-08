@@ -44,6 +44,7 @@ locals {
   tf_module_avm-ptn-alz-management_version                         = "0.10.0"
   tf_module_avm-ptn-network-private-link-private-dns-zones_version = "0.23.3"
   tf_module_avm-ptn-alz-sub-vending_version                        = "0.3.4"
+  tf_module_avm-ptn-monitoring-amba-alz_version                    = "0.5.0"
   tf_module_avm-res-network-natgateway_version                     = "0.4.0"
   # tf_module_avm-res-network-virtualnetwork_version               = "0.23.0"
   # tf_module_avm-res-network-publicipaddress_version              = "0.2.1"

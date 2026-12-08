@@ -152,6 +152,20 @@ provider "alz" {
 %{endif}
 
 %{if contains(
+  ["az-amba-management-resources"],
+  basename(replace(get_terragrunt_dir(), "\\", "/"))
+  )}
+provider "azapi" {
+  alias  = "management"
+
+  tenant_id       = "${local.merged_locals.ecp_entra_tenant_id}"
+  subscription_id = "${local.ecp_management_subscription_id_provider}"
+
+  environment         = "public"
+}
+%{endif}
+
+%{if contains(
   ["az-launchpad-bootstrap-helper", "az-alz-base", "az-alz-connectivity-virtual-wan", "az-alz-connectivity-hub-spoke", "az-alz-management-resources", "az-connectivity-bastion", "az-connectivity-management", "az-privatelink-privatedns-zones", "ado-mpool", "az-ecp-parent", "az-launchpad-backend", "az-devcenter", "az-platform-subscriptions"],
   basename(replace(get_terragrunt_dir(), "\\", "/"))
   )}
@@ -249,7 +263,7 @@ provider "azurerm" {
 %{endif}
 
 %{if contains(
-  ["az-alz-management-resources", "az-connectivity-management"],
+  ["az-alz-management-resources", "az-connectivity-management", "az-amba-management-resources"],
   basename(replace(get_terragrunt_dir(), "\\", "/"))
   )}
 provider "azurerm" {
@@ -573,6 +587,7 @@ inputs = {
   avm-ptn-alz-connectivity-hub-and-spoke-vnet_version    = local.versions_locals.tf_module_avm-ptn-alz-connectivity-hub-and-spoke-vnet_version
   avm-ptn-alz-management_version                         = local.versions_locals.tf_module_avm-ptn-alz-management_version
   avm-ptn-alz-sub-vending_version                        = local.versions_locals.tf_module_avm-ptn-alz-sub-vending_version
+  avm-ptn-monitoring-amba-alz_version                    = local.versions_locals.tf_module_avm-ptn-monitoring-amba-alz_version
   avm-ptn-network-private-link-private-dns-zones_version = local.versions_locals.tf_module_avm-ptn-network-private-link-private-dns-zones_version
   avm-utl-regions_version                                = local.versions_locals.tf_module_avm-utl-regions_version
   avm-res-storage-storageaccount_version                 = local.versions_locals.tf_module_avm-res-storage-storageaccount_version
