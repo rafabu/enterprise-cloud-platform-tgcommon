@@ -152,6 +152,34 @@ provider "alz" {
 %{endif}
 
 %{if contains(
+  ["az-amba-base"],
+  basename(replace(get_terragrunt_dir(), "\\", "/"))
+  )}
+provider "alz" {
+  tenant_id       = "${local.merged_locals.ecp_entra_tenant_id}"
+  subscription_id = "${local.ecp_management_subscription_id_provider}"
+  environment         = "public"
+  library_fetch_dependencies = true
+  library_overwrite_enabled = true
+  library_references = [
+    {
+      path = "platform/amba"
+      ref = "${local.tf_provider_alz_amba_lib_version}"
+    },
+    # load additional ALZ artifacts via ecp's own library
+    {
+      custom_url = "file::${replace(get_repo_root(), "\\", "/")}/lib/ecp-lib/platform/${try(local.merged_locals.ecp_deployment_alz_library, "alz")}-artefacts/?archive=false"
+    },
+    # template-rendered local path (variable interpreted by terraform, not terragrunt: hence double $ sign)
+    {
+      custom_url = "file::$${var.alz_library_path_shared_rendered}?archive=false"
+    }
+  ]
+  suppress_warning_policy_role_assignments = false
+}
+%{endif}
+
+%{if contains(
   ["az-amba-management-resources"],
   basename(replace(get_terragrunt_dir(), "\\", "/"))
   )}
@@ -166,7 +194,7 @@ provider "azapi" {
 %{endif}
 
 %{if contains(
-  ["az-launchpad-bootstrap-helper", "az-alz-base", "az-alz-connectivity-virtual-wan", "az-alz-connectivity-hub-spoke", "az-alz-management-resources", "az-connectivity-bastion", "az-connectivity-management", "az-privatelink-privatedns-zones", "ado-mpool", "az-ecp-parent", "az-launchpad-backend", "az-devcenter", "az-platform-subscriptions"],
+  ["az-launchpad-bootstrap-helper", "az-alz-base", "az-alz-connectivity-virtual-wan", "az-alz-connectivity-hub-spoke", "az-alz-management-resources", "az-connectivity-bastion", "az-connectivity-management", "az-privatelink-privatedns-zones", "ado-mpool", "az-ecp-parent", "az-launchpad-backend", "az-devcenter", "az-platform-subscriptions", "az-amba-base"],
   basename(replace(get_terragrunt_dir(), "\\", "/"))
   )}
 provider "azapi" {
@@ -281,7 +309,7 @@ provider "azurerm" {
 %{endif}
 
 %{if contains(
-  ["az-alz-base", "az-alz-connectivity-virtual-wan", "az-alz-connectivity-hub-spoke", "az-privatelink-privatedns-zones"],
+  ["az-alz-base", "az-alz-connectivity-virtual-wan", "az-alz-connectivity-hub-spoke", "az-privatelink-privatedns-zones", "az-amba-base"],
   basename(replace(get_terragrunt_dir(), "\\", "/"))
   )}
 provider "modtm" {
@@ -346,7 +374,7 @@ terraform {
 
   required_providers {
 %{if contains(
-  ["az-alz-base"],
+  ["az-alz-base", "az-amba-base"],
   basename(replace(get_terragrunt_dir(), "\\", "/"))
   )}
     alz = {
@@ -391,7 +419,7 @@ terraform {
     }
 %{endif}
 %{if contains(
-  ["az-launchpad-bootstrap-helper", "az-alz-base", "az-alz-connectivity-virtual-wan", "az-alz-connectivity-hub-spoke", "az-alz-management-resources", "az-connectivity-bastion", "az-connectivity-management", "az-privatelink-privatedns-zones", "ado-mpool", "az-ecp-parent", "az-launchpad-backend", "az-devcenter", "az-platform-subscriptions", "az-amba-management-resources"],
+  ["az-launchpad-bootstrap-helper", "az-alz-base", "az-alz-connectivity-virtual-wan", "az-alz-connectivity-hub-spoke", "az-alz-management-resources", "az-connectivity-bastion", "az-connectivity-management", "az-privatelink-privatedns-zones", "ado-mpool", "az-ecp-parent", "az-launchpad-backend", "az-devcenter", "az-platform-subscriptions", "az-amba-base", "az-amba-management-resources"],
   basename(replace(get_terragrunt_dir(), "\\", "/"))
   )}
     azapi = {
@@ -444,7 +472,7 @@ terraform {
     }
 %{endif}
 %{if contains(
-  ["az-alz-base", "az-alz-connectivity-virtual-wan", "az-alz-connectivity-hub-spoke", "az-privatelink-privatedns-zones"],
+  ["az-alz-base", "az-alz-connectivity-virtual-wan", "az-alz-connectivity-hub-spoke", "az-privatelink-privatedns-zones", "az-amba-base"],
   basename(replace(get_terragrunt_dir(), "\\", "/"))
   )}
     modtm = {
@@ -453,7 +481,7 @@ terraform {
     }
 %{endif}
 %{if contains(
-  ["az-alz-base", "az-alz-connectivity-virtual-wan", "az-alz-connectivity-hub-spoke", "az-connectivity-management", "az-devcenter", "az-ecp-parent", "ado-mpool", "ado-project"],
+  ["az-alz-base", "az-alz-connectivity-virtual-wan", "az-alz-connectivity-hub-spoke", "az-connectivity-management", "az-devcenter", "az-ecp-parent", "ado-mpool", "ado-project", "az-amba-base"],
   basename(replace(get_terragrunt_dir(), "\\", "/"))
 )}
     time = {
