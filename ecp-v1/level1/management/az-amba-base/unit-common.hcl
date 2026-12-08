@@ -4,7 +4,7 @@ dependencies {
       format("%s/../../../level0/bootstrap/az-launchpad-bootstrap-helper", replace(get_original_terragrunt_dir(), "\\", "/"))
     ] : [],
     [
-      format("%s/../../ecproot/az-alz-base", replace(get_original_terragrunt_dir(), "\\", "/"))
+      format("%s/../az-alz-base", replace(get_original_terragrunt_dir(), "\\", "/"))
     ]
   )))
 }
