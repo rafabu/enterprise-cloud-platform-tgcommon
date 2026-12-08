@@ -12,7 +12,7 @@ locals {
   alz_library_path_base = format("%s/lib/ecp-lib/platform/", replace(get_repo_root(), "\\", "/"))
   alz_library_path_unit = "${replace(get_terragrunt_dir(), "\\", "/")}/lib/"
   # folder where rendered template alz library files are places (temporarily)
-  alz_library_path_shared_rendered = "${trimsuffix(local.TG_DOWNLOAD_DIR, "/")}/${uuidv5("dns", "${local.alz_library_path_base}")}/"
+  alz_library_path_shared_rendered = "${trimsuffix(local.TG_DOWNLOAD_DIR, "/")}/${uuidv5("dns", "${local.alz_library_path_base}/amba-artefacts")}/"
 
   ################# terragrunt specifics #################
   TG_DOWNLOAD_DIR = replace(coalesce(

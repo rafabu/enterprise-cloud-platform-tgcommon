@@ -168,7 +168,7 @@ provider "alz" {
     },
     # load additional ALZ artifacts via ecp's own library
     {
-      custom_url = "file::${replace(get_repo_root(), "\\", "/")}/lib/ecp-lib/platform/${try(local.merged_locals.ecp_deployment_alz_library, "alz")}-artefacts/?archive=false"
+      custom_url = "file::${replace(get_repo_root(), "\\", "/")}/lib/ecp-lib/platform/amba-artefacts/?archive=false"
     },
     # template-rendered local path (variable interpreted by terraform, not terragrunt: hence double $ sign)
     {
