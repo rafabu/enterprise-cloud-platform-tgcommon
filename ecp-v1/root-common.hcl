@@ -164,7 +164,7 @@ provider "alz" {
   library_references = [
     {
       path = "platform/amba"
-      ref = "${local.tf_provider_alz_amba_lib_version}"
+      ref = "${local.versions_locals.tf_provider_alz_amba_lib_version}"
     },
     # load additional ALZ artifacts via ecp's own library
     {
