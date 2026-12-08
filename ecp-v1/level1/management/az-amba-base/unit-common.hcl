@@ -21,8 +21,8 @@ dependency "az-amba-management-resources" {
   mock_outputs_merge_strategy_with_state  = "deep_map_only"
 }
 
-dependency "az-alz-shared-library-render" {
-  config_path = format("%s/../az-alz-shared-library-render", replace(get_original_terragrunt_dir(), "\\", "/"))
+dependency "az-amba-shared-library-render" {
+  config_path = format("%s/../az-amba-shared-library-render", replace(get_original_terragrunt_dir(), "\\", "/"))
   mock_outputs = {
     alz_library_path_shared                = "mock-path"
     alz_library_artefact_templating_result = "mock"
@@ -34,7 +34,7 @@ dependency "az-alz-shared-library-render" {
 locals {
   alz_library_path_base            = format("%s/lib/ecp-lib/platform/", replace(get_repo_root(), "\\", "/"))
   alz_library_path_unit            = "${replace(get_terragrunt_dir(), "\\", "/")}/lib/"
-  alz_library_path_shared_rendered = "${trimsuffix(local.TG_DOWNLOAD_DIR, "/")}/${uuidv5("dns", "${local.alz_library_path_base}")}/"
+  alz_library_path_shared_rendered = "${trimsuffix(local.TG_DOWNLOAD_DIR, "/")}/${uuidv5("dns", "${local.alz_library_path_base}/amba-artefacts")}/"
 
   ################# terragrunt specifics #################
   TG_DOWNLOAD_DIR = replace(coalesce(
@@ -119,8 +119,6 @@ remote_state {
 
 inputs = {
   azure_tags = local.unit_common_azure_tags
-
-  # alz_parent_management_group_resource_id = dependency.az-ecp-parent.outputs.parent_management_group_id
 
   # additional ALZ library paths (for ALZ provider configuration)
   alz_library_path_shared_rendered = local.alz_library_path_shared_rendered
