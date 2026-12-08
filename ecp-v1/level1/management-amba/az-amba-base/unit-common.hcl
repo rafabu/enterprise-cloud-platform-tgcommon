@@ -9,6 +9,20 @@ dependencies {
   )))
 }
 
+dependency "az-ecp-parent" {
+  config_path = format("%s/../../ecproot/az-ecp-parent", replace(get_original_terragrunt_dir(), "\\", "/"))
+  mock_outputs = {
+    parent_management_group_name = "mock-mg"
+    parent_management_group_id   = "/providers/Microsoft.Management/managementGroups/mock-mg"
+    role_group_contributor_name  = "mock-role-group-contributor"
+    role_group_contributor_id    = "00000000-0000-0000-0000-000000000000"
+    role_group_reader_name       = "mock-role-group-reader"
+    role_group_reader_id         = "00000000-0000-0000-0000-000000000000"
+  }
+  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
+  mock_outputs_merge_strategy_with_state  = "deep_map_only"
+}
+
 dependency "az-amba-management-resources" {
   config_path = format("%s/../az-amba-management-resources", replace(get_original_terragrunt_dir(), "\\", "/"))
   mock_outputs = {
@@ -123,6 +137,7 @@ inputs = {
   # additional ALZ library paths (for ALZ provider configuration)
   alz_library_path_shared_rendered = local.alz_library_path_shared_rendered
 
+  amba_root_management_group_name        = dependency.az-ecp-parent.outputs.parent_management_group_name
   amba_resource_group_id                 = dependency.az-amba-management-resources.outputs.resource_group_id
   amba_user_assigned_managed_identity_id = dependency.az-amba-management-resources.outputs.user_assigned_managed_identity_id
 }
