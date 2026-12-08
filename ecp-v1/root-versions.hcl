@@ -28,8 +28,9 @@ locals {
 
   # refresh to newer ALZ / SLZ / AMBA
   #     IMPORTANT !!!!!
-  #     --> also update "alz_library_metadata.json" to reference the same version of ALZ / SLZ
-  #         see enterprise-cloud-platform-lib
+  #     --> do NOT include this again in "alz_library_metadata.json" file found in the custom library
+  #         enterprise-cloud-platform-lib. That would lead to including the library twice and potentially causing conflicts.
+  #         The versions below are used to configure the ALZ terraform provider, hence define the base.
   tf_provider_alz_alz_lib_version  = "2026.11.0"
   tf_provider_alz_slz_lib_version  = "2026.11.0"
   tf_provider_alz_amba_lib_version = "2026.10.0"
