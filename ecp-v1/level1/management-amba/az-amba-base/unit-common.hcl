@@ -115,7 +115,11 @@ terraform {
       "pwsh",
       "-NoLogo", "-NoProfile", "-NonInteractive",
       "-Command",
-      "terragrunt run plan --non-interactive --working-dir ${replace(get_original_terragrunt_dir(), "\\", "/")}/../az-amba-shared-library-render"
+      <<-EOT
+  Get-ChildItem Env:TF_VAR_* | Remove-Item -ErrorAction Stop
+  & terragrunt run plan --non-interactive --working-dir '${replace(get_original_terragrunt_dir(), "\\", "/")}/../az-amba-shared-library-render'
+  exit $LASTEXITCODE
+EOT
     ]
     run_on_error = false
   }

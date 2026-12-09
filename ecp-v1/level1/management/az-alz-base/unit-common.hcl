@@ -132,8 +132,11 @@ terraform {
       "pwsh",
       "-NoLogo", "-NoProfile", "-NonInteractive",
       "-Command",
-      # "terragrunt run plan --non-interactive --working-dir D:/Repos/isol-ecp/enterprise-cloud-platform-conf/deployments/managed/rabu-m365-sandbox/dev/level1/management/az-alz-shared-library-render"
-      "terragrunt run plan --non-interactive --working-dir ${replace(get_original_terragrunt_dir(), "\\", "/")}/../az-alz-shared-library-render"
+      <<-EOT
+  Get-ChildItem Env:TF_VAR_* | Remove-Item -ErrorAction Stop
+  & terragrunt run plan --non-interactive --working-dir '${replace(get_original_terragrunt_dir(), "\\", "/")}/../az-alz-shared-library-render'
+  exit $LASTEXITCODE
+EOT
     ]
     run_on_error = false
   }
