@@ -10,7 +10,7 @@ dependency "az-amba-base" {
   config_path = format("%s/../az-amba-base", replace(get_original_terragrunt_dir(), "\\", "/"))
   mock_outputs = {
     amba_policy_assignment_thumbprints = {
-      assignmentkey-01 = {
+      mock-assignment = {
         id                   = "/providers/Microsoft.Management/managementGroups/mock-mg/providers/Microsoft.Authorization/policyAssignments/mock-assignment-01"
         name                 = "mock-assignment-01"
         parametersThumbprint = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
@@ -21,15 +21,6 @@ dependency "az-amba-base" {
         ]
         policyDefinitionThumbprint = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
         scope                      = "/providers/Microsoft.Management/managementGroups/mock-mg"
-      }
-      assignmentkey-02 = {
-        id                           = "/providers/Microsoft.Management/managementGroups/mock-mg/providers/Microsoft.Authorization/policyAssignments/mock-assignment-02"
-        name                         = "mock-assignment-02"
-        parametersThumbprint         = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
-        policyDefinitionId           = "/providers/Microsoft.Management/managementGroups/mock-mg/providers/Microsoft.Authorization/policyDefinitions/mock-policy"
-        policyDefinitionReferenceIds = null
-        policyDefinitionThumbprint   = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
-        scope                        = "/providers/Microsoft.Management/managementGroups/mock-mg"
       }
     }
     amba_policy_assignment_subscription_thumbprints = {
@@ -47,7 +38,7 @@ dependency "az-amba-base" {
 
 
   mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
-  mock_outputs_merge_strategy_with_state  = "deep_map_only"
+  mock_outputs_merge_strategy_with_state  = "shallow"
 }
 
 locals {
