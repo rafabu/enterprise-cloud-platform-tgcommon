@@ -8,11 +8,8 @@ locals {
 
   tf_required_version = ">= 1.16" # for versions.tf file generated
 
-  tf_provider_azuread_version = "~> 3.10"
-  # tf_provider_azurecaf_version    = "~> 1.2"
-
-  tf_provider_azurecaf_version = "~> 2.0"
-
+  tf_provider_azuread_version     = "~> 3.10"
+  tf_provider_azurecaf_version    = "~> 2.0"
   tf_provider_azurerm_version_4   = "~> 4.81"
   tf_provider_azurerm_version_5   = "~> 5.16"
   tf_provider_azapi_version       = "~> 2.14"
@@ -23,8 +20,7 @@ locals {
   tf_provider_random_version      = "~> 3.9"
   tf_provider_msgraph_version     = "~> 0.6"
   tf_provider_time_version        = "~> 0.14"
-  # ALZ
-  tf_provider_alz_version = "~> 0.22"
+  tf_provider_alz_version         = "~> 0.22"
 
   # refresh to newer ALZ / SLZ / AMBA
   #     IMPORTANT !!!!!
