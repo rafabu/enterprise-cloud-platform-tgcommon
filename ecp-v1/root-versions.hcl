@@ -6,7 +6,7 @@ locals {
   tg_version_automation = "1.2.4"  # pin terragrunt version for pipelines (interactive execution will use the installed version)
   tf_version_automation = "1.17.3" # pin terraform version for pipelines (interactive execution will use the installed version)
 
-  tf_required_version = ">= 1.15" # for versions.tf file generated
+  tf_required_version = ">= 1.16" # for versions.tf file generated
 
   tf_provider_azuread_version = "~> 3.10"
   # tf_provider_azurecaf_version    = "~> 1.2"
