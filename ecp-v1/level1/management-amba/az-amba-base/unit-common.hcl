@@ -107,7 +107,7 @@ locals {
 terraform {
   # in order to successfully DESTROY on freshly initialized agents, make sure
   #     the shared ALZ library is present locally. terragrunt dependencies only work forward ;-)
-  before_hook "assure-shared-library-render-on-destroy" {
+  before_hook "assure-shared-library-render-before-destroy" {
     commands = [
       "destroy"
     ]
@@ -118,6 +118,65 @@ terraform {
       <<-EOT
   Get-ChildItem Env:TF_VAR_* | Remove-Item -ErrorAction Stop
   & terragrunt run plan --non-interactive --working-dir '${replace(get_original_terragrunt_dir(), "\\", "/")}/../az-amba-shared-library-render'
+  exit $LASTEXITCODE
+EOT
+    ]
+    run_on_error = false
+  }
+
+  # remove any remaining AMBA resources that were deployed by policies DINE actions.
+  #     detects those by tag (_deployed_by_amba by default)
+  after_hook "remove-amba-resources-after-destroy" {
+    commands = [
+      "destroy"
+    ]
+    execute = [
+      "pwsh",
+      "-NoLogo", "-NoProfile", "-NonInteractive",
+      "-Command",
+      <<-EOT
+  Get-ChildItem Env:TF_VAR_* | Remove-Item -ErrorAction Stop
+  WRITE-OUTPUT ""
+  WRITE-OUTPUT "Removing remaining AMBA resources, identified by AMBA resource tag '_deployed_by_amba'"
+  WRITE-OUTPUT "  executing a series for terraform actions:"
+  WRITE-OUTPUT ""
+  WRITE-OUTPUT "   - amba_policy_assignment..."
+  WRITE-OUTPUT ""
+  & terragrunt run apply --all --non-interactive --working-dir '${replace(get_original_terragrunt_dir(), "\\", "/")}' -- -invoke="action.azapi_resource_action.amba_policy_assignment_delete"
+  WRITE-OUTPUT ""
+  WRITE-OUTPUT "   - amba_policy_set_definition..."
+  WRITE-OUTPUT ""
+  & terragrunt run apply --all --non-interactive --working-dir '${replace(get_original_terragrunt_dir(), "\\", "/")}' -- -invoke="action.azapi_resource_action.amba_policy_set_definition_delete"
+  WRITE-OUTPUT ""
+  WRITE-OUTPUT "   - amba_policy_definition..."
+  WRITE-OUTPUT ""
+  & terragrunt run apply --all --non-interactive --working-dir '${replace(get_original_terragrunt_dir(), "\\", "/")}' -- -invoke="action.azapi_resource_action.amba_policy_definition_delete"
+  WRITE-OUTPUT ""
+  WRITE-OUTPUT "   - amba_role_assignment..."
+  WRITE-OUTPUT ""
+  & terragrunt run apply --all --non-interactive --working-dir '${replace(get_original_terragrunt_dir(), "\\", "/")}' -- -invoke="action.azapi_resource_action.amba_role_assignment_delete"
+  WRITE-OUTPUT ""
+  WRITE-OUTPUT "   - amba_user_assigned_managed_identity..."
+  WRITE-OUTPUT ""
+  & terragrunt run apply --all --non-interactive --working-dir '${replace(get_original_terragrunt_dir(), "\\", "/")}' -- -invoke="action.azapi_resource_action.amba_user_assigned_managed_identity_delete"
+  WRITE-OUTPUT ""
+  WRITE-OUTPUT "   - amba_alert..."
+  WRITE-OUTPUT ""
+  & terragrunt run apply --all --non-interactive --working-dir '${replace(get_original_terragrunt_dir(), "\\", "/")}' -- -invoke="action.azapi_resource_action.amba_alert_delete"
+  WRITE-OUTPUT ""
+  WRITE-OUTPUT "   - amba_alert_processing_rule..."
+  WRITE-OUTPUT ""
+  & terragrunt run apply --all --non-interactive --working-dir '${replace(get_original_terragrunt_dir(), "\\", "/")}' -- -invoke="action.azapi_resource_action.amba_alert_processing_rule_delete"
+  WRITE-OUTPUT ""
+  WRITE-OUTPUT "   - amba_action_group..."
+  WRITE-OUTPUT ""
+  & terragrunt run apply --all --non-interactive --working-dir '${replace(get_original_terragrunt_dir(), "\\", "/")}' -- -invoke="action.azapi_resource_action.amba_action_group_delete"
+  WRITE-OUTPUT ""
+  WRITE-OUTPUT "   - amba_resource_group..."
+  WRITE-OUTPUT ""
+  & terragrunt run apply --all --non-interactive --working-dir '${replace(get_original_terragrunt_dir(), "\\", "/")}' -- -invoke="action.azapi_resource_action.amba_resource_group_delete"
+  WRITE-OUTPUT ""
+
   exit $LASTEXITCODE
 EOT
     ]

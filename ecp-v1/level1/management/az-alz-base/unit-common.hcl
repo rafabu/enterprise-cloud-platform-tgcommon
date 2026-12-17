@@ -124,7 +124,7 @@ locals {
 terraform {
   # in order to successfully DESTROY on freshly initialized agents, make sure
   #     the shared ALZ library is present locally. terragrunt dependencies only work forward ;-)
-  before_hook "assure-shared-library-render-on-destroy" {
+  before_hook "assure-shared-library-render-before-destroy" {
     commands = [
       "destroy"
     ]
