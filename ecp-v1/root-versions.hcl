@@ -27,8 +27,8 @@ locals {
   #     --> do NOT include this again in "alz_library_metadata.json" file found in the custom library
   #         enterprise-cloud-platform-lib. That would lead to including the library twice and potentially causing conflicts.
   #         The versions below are used to configure the ALZ terraform provider, hence define the base.
-  tf_provider_alz_alz_lib_version  = "2026.11.0"
-  tf_provider_alz_slz_lib_version  = "2026.11.0"
+  tf_provider_alz_alz_lib_version  = "2026.12.1"
+  tf_provider_alz_slz_lib_version  = "2026.12.0"
   tf_provider_alz_amba_lib_version = "2026.10.0"
 
   # Azure Verified Modules
